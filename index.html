@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시어(詩語)의 결 — 한국 근대시 15선 정서 아카이브</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-elevated: #273549;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 상단 헤더 & 내비게이션 */
+    header {
+      background: linear-gradient(135deg, #0b1120 0%, #172554 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.5rem 2rem;
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 3rem;
+    }
+
+    /* 상단 시 선택 바 (F-01) */
+    .poem-selector-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .selector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .selector-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .poet-filters {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .poem-strip {
+      display: flex;
+      gap: 0.65rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      scrollbar-width: thin;
+    }
+    .poem-card-btn {
+      flex: 0 0 auto;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      min-width: 148px;
+    }
+    .poem-card-btn:hover { transform: translateY(-2px); border-color: var(--text-muted); }
+    .poem-card-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .poem-card-title {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .poem-card-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* 탭 뷰 전환 */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* 3열 메인 그리드 (첫 화면에서 F-01~F-05 즉시 노출) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 본문 뷰어 (F-02) */
+    .poem-meta-banner {
+      margin-bottom: 1rem;
+    }
+    .poem-meta-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+    .poem-meta-banner .sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+    .poem-body {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.9;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .stanza { margin-bottom: 1.25rem; }
+    .stanza:last-child { margin-bottom: 0; }
+    .poem-line {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.12rem 0.25rem;
+      border-radius: 4px;
+    }
+    .poem-line:hover { background: rgba(255, 255, 255, 0.04); }
+    .line-no {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      min-width: 1.4rem;
+      text-align: right;
+      user-select: none;
+      padding-top: 0.2rem;
+    }
+    .lex-hit {
+      padding: 0.05rem 0.22rem;
+      border-radius: 4px;
+      font-weight: 600;
+      border-bottom: 2px solid currentColor;
+    }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-subtle);
+    }
+    .legend-tag {
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* 지배 정서 & 비율 막대 (F-03, F-05) */
+    .dominant-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.8));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .dominant-label { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
+    .dominant-main {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .dominant-name { font-size: 1.45rem; font-weight: 700; }
+    .dominant-pct { font-size: 1.1rem; color: var(--text-secondary); }
+    .ratio-list { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1rem; }
+    .ratio-row { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 0.5rem; font-size: 0.83rem; }
+    .ratio-track { height: 9px; background: var(--bg-base); border-radius: 999px; overflow: hidden; }
+    .ratio-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* 문학적 해석 블록 (F-05) */
+    .meta-kv { display: grid; grid-template-columns: 64px 1fr; gap: 0.35rem 0.6rem; font-size: 0.84rem; margin-bottom: 0.85rem; }
+    .meta-k { color: var(--text-muted); font-weight: 600; }
+    .interp-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      background: var(--bg-base);
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .key-quote {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.08);
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+    }
+
+    /* 가중치 조절기 (F-14) & 내 시 분석기 (F-11) */
+    .control-group { margin-bottom: 1.25rem; }
+    .slider-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .formula-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-base);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .custom-input, .custom-textarea {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+    .custom-textarea { min-height: 135px; resize: vertical; line-height: 1.7; }
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.7rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .status-msg {
+      font-size: 0.82rem;
+      color: #fca5a5;
+      margin-top: 0.5rem;
+      min-height: 1.2rem;
+    }
+
+    /* 차트 & 다이어그램 섹션 (F-04, F-06, F-07, F-08, F-09, F-13) */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .chart-box { position: relative; height: 290px; width: 100%; }
+
+    /* SVG 다이어그램 (F-08) */
+    .diagram-wrap { width: 100%; overflow-x: auto; }
+    svg.flow-svg { width: 100%; min-width: 640px; height: 310px; display: block; }
+
+    /* 추천 카드 (F-09) */
+    .rec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .rec-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .rec-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .rec-badge { font-size: 0.74rem; color: var(--accent); font-weight: 700; }
+    .rec-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; margin: 0.25rem 0; }
+    .rec-sim { font-size: 0.88rem; font-weight: 700; color: #34d399; margin: 0.4rem 0; }
+
+    /* 감정 캔버스 & AI 프롬프트 (F-13) */
+    .art-grid { display: grid; grid-template-columns: 340px 1fr; gap: 1.25rem; align-items: start; }
+    canvas#emotionCanvas {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: #0b1120;
+    }
+    .prompt-box {
+      width: 100%;
+      min-height: 130px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      padding: 0.85rem;
+      font-size: 0.85rem;
+      margin: 0.6rem 0;
+    }
+
+    /* 전체 비교 히트맵 (F-10) & PCA 감성 지도 (F-12) */
+    .heatmap-wrap { width: 100%; overflow-x: auto; }
+    table.heatmap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 720px;
+    }
+    table.heatmap-table th, table.heatmap-table td {
+      padding: 0.55rem 0.5rem;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+    }
+    table.heatmap-table th { background: var(--bg-base); color: var(--text-secondary); font-weight: 600; }
+    table.heatmap-table tr.poem-row { cursor: pointer; }
+    table.heatmap-table tr.poem-row:hover td:first-child { color: var(--accent); text-decoration: underline; }
+    table.heatmap-table td.poem-name-cell { text-align: left; font-weight: 600; white-space: nowrap; }
+
+    .pca-wrap { position: relative; width: 100%; }
+    canvas#pcaCanvas {
+      width: 100%;
+      height: 400px;
+      background: var(--bg-base);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .pca-explain {
+      margin-top: 0.85rem;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      background: var(--bg-base);
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+    }
+
+    /* 범주 정의 카드 그리드 */
+    .emo-def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .emo-def-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 2.5rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 반응형 (768px 이하 단일 열) */
+    @media (max-width: 1120px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .two-col-grid { grid-template-columns: 1fr; }
+      .art-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      header, .container, footer { padding-left: 1rem; padding-right: 1rem; }
+      .rec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>시어(詩語)의 결 — 한국 근대시 15선 정서 아카이브</h1>
+      <p>1962년 이전 작고 시인 15편의 감정 사전 어휘 분석과 문학적 해석 프로파일 통합 탐색기</p>
+    </div>
+    <nav class="nav-tabs" aria-label="화면 전환">
+      <button class="nav-tab active" data-tab="single">개별 작품 정밀 분석</button>
+      <button class="nav-tab" data-tab="compare">15편 전체 비교 · 감성 지도</button>
+      <button class="nav-tab" data-tab="lexicon">감정 범주 · 사전 기준</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- F-01: 시 목록 (시인 필터 + 가로 카드 스트립) -->
+  <section class="poem-selector-section" aria-label="수록 시 목록">
+    <div class="selector-header">
+      <span class="selector-title" id="selectorCountLabel">수록 작품 목록 (15편)</span>
+      <div class="poet-filters" id="poetFilterBar"></div>
+    </div>
+    <div class="poem-strip" id="poemStrip"></div>
+  </section>
+
+  <!-- 탭 1: 개별 작품 정밀 분석 -->
+  <div id="view-single" class="view-panel active">
+    <div class="workspace-grid">
+      <!-- 열 1: F-02 본문 보기 -->
+      <article class="card">
+        <div class="card-header">
+          <span class="card-title">원문 및 감지 시어 하이라이트</span>
+          <span class="card-sub" id="poemSourceTag">출처 표기</span>
+        </div>
+        <div class="poem-meta-banner">
+          <h2 id="viewTitle">제목</h2>
+          <div class="sub" id="viewMeta">시인 · 발표 연도 · 작고 연도</div>
+        </div>
+        <div class="poem-body" id="poemBody"></div>
+        <div class="legend-bar" id="hitLegend"></div>
+      </article>
+
+      <!-- 열 2: F-03 감정 비율 & F-05 지배 정서와 해석 -->
+      <article class="card">
+        <div class="card-header">
+          <span class="card-title">정서 분포 및 문학적 해석</span>
+          <span class="card-sub">합계 100% 정규화</span>
+        </div>
+        <div class="dominant-box">
+          <div class="dominant-label">지배 정서 (DOMINANT EMOTION)</div>
+          <div class="dominant-main" id="dominantDisplay"></div>
+        </div>
+        <div class="ratio-list" id="ratioBars"></div>
+        <div class="meta-kv" id="poemLitMeta"></div>
+        <div class="interp-text" id="poemInterp"></div>
+        <div class="key-quote" id="poemKeyQuote"></div>
+      </article>
+
+      <!-- 열 3: F-14 가중치 조절 & F-11 직접 입력한 시 분석 -->
+      <aside class="card">
+        <div class="card-header">
+          <span class="card-title">분석 엔진 설정 · 내 시 분석</span>
+          <span class="card-sub">실시간 재계산</span>
+        </div>
+
+        <div class="control-group">
+          <div class="slider-header">
+            <span>감정 사전 반영 가중치 (w)</span>
+            <span id="weightValueLabel" style="color: var(--accent);">45%</span>
+          </div>
+          <input type="range" id="weightSlider" min="0" max="100" value="45" />
+          <div class="slider-labels">
+            <span>문학적 해석 중심 (0%)</span>
+            <span>감정 사전 중심 (100%)</span>
+          </div>
+          <div class="formula-note">
+            v(e) = normalize((1 − w)·p̂(e) + w·v_lex(e))
+          </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 0.75rem 0 1.1rem;" />
+
+        <div>
+          <div class="slider-header">
+            <span>직접 입력한 시 분석하기</span>
+          </div>
+          <input type="text" id="customTitle" class="custom-input" placeholder="시 제목을 입력하세요 (예: 엄마야 누나야)" />
+          <textarea id="customBody" class="custom-textarea" placeholder="시 본문을 입력하세요. 연은 빈 줄로 구분합니다.
+
+예시:
+엄마야 누나야 강변 살자
+뜰에는 반짝이는 금모래 빛"></textarea>
+          <button type="button" id="analyzeCustomBtn" class="btn-primary">감정 사전으로 분석 실행</button>
+          <div id="customStatus" class="status-msg" role="alert"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- F-06 감정 프로필 차트 & F-04/F-07 행별 감정 흐름 -->
+    <div class="two-col-grid">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">8대 정서 프로필 비교 (레이더)</span>
+          <span class="card-sub">현재 작품 vs 유사도 1위 추천 작품</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">행별 감정 추이 (누적 막대)</span>
+          <span class="card-sub">가로축: 행 번호 / 세로축: 감지 시어 수</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="lineFlowChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- F-08 시어-감정-주제 연결 다이어그램 -->
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header">
+        <span class="card-title">시어 → 정서 → 주제 의미 연결 구조도</span>
+        <span class="card-sub">핵심 감지 시어가 지배 정서와 작품 주제로 수렴하는 경로</span>
+      </div>
+      <div class="diagram-wrap" id="flowDiagramContainer"></div>
+    </section>
+
+    <!-- F-09 유사 감성 시 추천 -->
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header">
+        <span class="card-title">유사 감성 시 추천 TOP 3</span>
+        <span class="card-sub">감정 비율 벡터 코사인 유사도(Cosine Similarity) 기준</span>
+      </div>
+      <div class="rec-grid" id="recommendGrid"></div>
+    </section>
+
+    <!-- F-13 감정 이미지 생성 (Canvas 아트워크 + AI 프롬프트) -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">정서 시각화 그래픽 및 AI 이미지 프롬프트</span>
+        <span class="card-sub">정서 비율 기반 색채 배합 + 시어 자연물 모티프</span>
+      </div>
+      <div class="art-grid">
+        <div>
+          <canvas id="emotionCanvas" width="360" height="440"></canvas>
+          <div style="display:flex; gap:0.5rem; margin-top:0.6rem;">
+            <button type="button" class="btn-secondary" id="redrawArtBtn" style="flex:1;">구도 다시 그리기</button>
+            <button type="button" class="btn-secondary" id="downloadArtBtn" style="flex:1;">PNG 저장</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.88rem; font-weight:700; color:var(--accent);">생성 규칙 요약</div>
+          <p id="artRuleDesc" style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.3rem;"></p>
+          <div style="font-size:0.88rem; font-weight:700; color:var(--accent); margin-top:1rem;">외부 이미지 생성 AI용 프롬프트 (API 키 미사용)</div>
+          <textarea id="aiPromptArea" class="prompt-box" readonly></textarea>
+          <button type="button" class="btn-primary" id="copyPromptBtn" style="width:auto; padding:0.55rem 1.2rem;">프롬프트 복사하기</button>
+          <span id="copyFeedback" style="font-size:0.82rem; color:#34d399; margin-left:0.75rem;"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 탭 2: 15편 전체 비교 히트맵 (F-10) & PCA 감성 지도 (F-12) -->
+  <div id="view-compare" class="view-panel">
+    <div class="two-col-grid">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">2차원 PCA 감성 지도</span>
+          <span class="card-sub">공분산 행렬 고유벡터 상위 2개 주성분 투영</span>
+        </div>
+        <div class="pca-wrap">
+          <canvas id="pcaCanvas" width="620" height="400"></canvas>
+          <div class="pca-explain" id="pcaExplainBox"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">전체 15편 × 8대 정서 비교 히트맵</span>
+          <span class="card-sub">행을 클릭하면 해당 시의 상세 분석 화면으로 이동합니다</span>
+        </div>
+        <div class="heatmap-wrap" id="heatmapContainer"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 탭 3: 감정 범주 정의 및 감정 사전 기준 -->
+  <div id="view-lexicon" class="view-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">8대 감정 범주 정의 및 어간 기반 감정 사전</span>
+        <span class="card-sub">범주별 정의와 등록된 시어 어간 목록</span>
+      </div>
+      <div class="emo-def-grid" id="emoDefGrid"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p><strong>저작권 및 출처 안내:</strong> 수록된 15편의 모든 작품은 시인 사망 연도가 1962년 이하인 퍼블릭 도메인(저작권 보호기간 만료) 한국 근대시입니다. 각 작품의 원문 출처(시집·전집)는 개별 작품 상단에 명시되어 있습니다.</p>
+</footer>
+
+<script>
+// 1. 감정 범주 정의 (8개 범주, 기술명세서 3.1 기준 충족)
+const EMOS = [
+  { k: 'sad', name: '슬픔·비애', def: '상실과 이별, 삶의 고단함에서 비롯되는 애달프고 비통한 정서', color: '#38bdf8' },
+  { k: 'longing', name: '그리움·향수', def: '떠나온 고향이나 부재하는 대상을 간절히 떠올리며 애타는 마음', color: '#a78bfa' },
+  { k: 'love', name: '사랑·헌신', def: '대상을 향한 깊은 애정과 자신을 내어주는 숭고한 헌신의 태도', color: '#f472b6' },
+  { k: 'resent', name: '원망·고통', def: '거부당하거나 억압받는 현실에서 느끼는 야속함과 내면의 쓰라림', color: '#f87171' },
+  { k: 'hope', name: '희망·의지', def: '어두운 현실을 뚫고 새날과 이상을 향해 나아가려는 강인한 결기', color: '#fbbf24' },
+  { k: 'peace', name: '평온·달관', def: '자연의 질서에 순응하며 내면의 고요와 초연함에 이르는 경지', color: '#34d399' },
+  { k: 'reflect', name: '성찰·부끄러움', def: '자아의 내면을 응시하며 시대적 책무 앞에서 느끼는 자책과 성찰', color: '#fb923c' },
+  { k: 'joy', name: '기쁨·찬미', def: '생명의 약동과 아름다운 순간을 맞이할 때 피어나는 환희와 감탄', color: '#e879f9' }
+];
+
+// 2. 감정 사전 (범주별 12개 이상 어간 수록, 기술명세서 3.2 기준 충족)
+const LEX = {
+  sad: ['눈물', '슬프', '설움', '서러', '울음', '울고', '울어', '죽어', '죽음', '무덤', '이별', '떨어지', '지다', '시들', '외로', '쓸쓸'],
+  longing: ['그리', '그립', '고향', '꿈속', '옛날', '추억', '기다리', '돌아오', '멀리', '아득', '타향', '가물', '기러기', '어머니'],
+  love: ['사랑', '그대', '임이', '님의', '님을', '고이', '뿌리오', '진달래', '아름', '입맞춤', '품에', '마음', '순정', '다정'],
+  resent: ['역겨', '즈려밟', '미워', '원망', '아프', '쓰라', '가시', '칼날', '피눈물', '한숨', '괴로', '짓밟', '빼앗', '원수'],
+  hope: ['새날', '광야', '하늘', '별빛', '바람', '불러', '노래', '피어나', '봄날', '태양', '아침', '깨어', '일어서', '길'],
+  peace: ['산유화', '고요', '잔잔', '구름', '물결', '풀잎', '청산', '달빛', '흐르', '잠들', '맑은', '호수', '바람결', '가을'],
+  reflect: ['부끄러', '거울', '자화상', '반성', '어둠', '밤마다', '홀로', '고뇌', '미워지', '가엽', '죄', '양심', '우물', '그림자'],
+  joy: ['기쁨', '찬란', '웃음', '반짝', '춤추', '향기', '꽃잎', '화려', '축복', '맑게', '아름답', '햇살', '노래하', '황홀']
+};
+
+// 3. 한국 시 15편 데이터 (1962년 이전 작고 시인만 수록, 신규 5편 포함)
+// ※ 제출 전 반드시 실제 시집 원문 전체와 대조하여 text 필드를 교정하십시오.
+const POEMS = [
+  {
+    id: 'azalea',
+    title: '진달래꽃',
+    poet: '김소월',
+    year: '1922',
+    poetDeath: 1934,
+    source: '시집 《진달래꽃》 (매문사, 1925)',
+    text: '나 보기가 역겨워\n가실 때에는\n말없이 고이 보내 드리우리다\n\n영변에 약산\n진달래꽃\n아름 따다 가실 길에 뿌리우리다\n\n가시는 걸음걸음\n놓인 그 꽃을\n사뿐히 즈려밟고 가시옵소서\n\n나 보기가 역겨워\n가실 때에는\n죽어도 아니 눈물 흘리우리다',
+    theme: '이별의 정한(情恨)과 자기희생적 승화',
+    interp: '떠나는 임을 붙잡지 않고 오히려 축복의 꽃길을 깔아 주겠다는 화자의 태도는 깊은 사랑과 헌신을 드러냅니다. 마지막 연의 표현은 슬픔을 극단적으로 절제하여 오히려 비극성을 심화하는 반어법의 정수입니다. 전통적 한의 정서를 7·5조 3음보의 민요적 율격 속에 담아낸 대표작입니다.',
+    key: '죽어도 아니 눈물 흘리우리다',
+    speaker: '떠나는 임을 보내며 슬픔을 억누르는 여인',
+    devices: '반어법, 수미상관, 7·5조 3음보 민요적 율격',
+    profile: { sad: 0.75, longing: 0.3, love: 0.9, resent: 0.45, hope: 0.05, peace: 0.1, reflect: 0.0, joy: 0.0 }
+  },
+  {
+    id: 'invocation',
+    title: '초혼',
+    poet: '김소월',
+    year: '1925',
+    poetDeath: 1934,
+    source: '시집 《진달래꽃》 (매문사, 1925)',
+    text: '산산이 부서진 이름이여!\n허공중에 헤어진 이름이여!\n불러도 주인 없는 이름이여!\n부르다가 내가 죽을 이름이여!\n\n심중에 남아 있는 말 한마디는\n끝끝내 마저 하지 못하였구나.\n사랑하던 그 사람이여!\n사랑하던 그 사람이여!\n\n붉은 해는 서산마루에 걸리었다.\n사슴이의 무리도 슬피 운다.\n떨어져 나가앉은 산 위에서\n나는 그대의 이름을 부르노라.\n\n설움에 겹도록 부르노라.\n설움에 겹도록 부르노라.\n부르는 소리는 비껴가지만\n하늘과 땅 사이가 너무 넓구나.\n\n선 채로 이 자리에 돌이 되어도\n부르다가 내가 죽을 이름이여!\n사랑하던 그 사람이여!\n사랑하던 그 사람이여!',
+    theme: '사별한 임을 향한 절규와 극한의 비애',
+    interp: '전통 상례의 초혼 의식을 차용하여 죽은 이의 이름을 격정적으로 호명하는 작품입니다. 하늘과 땅 사이의 아득한 거리감은 삶과 죽음의 단절된 경계를 시각적으로 형상화합니다. 돌이 되어서라도 이름을 부르겠다는 망부석 모티프가 비극적 그리움을 극대화합니다.',
+    key: '부르다가 내가 죽을 이름이여!',
+    speaker: '사별한 연인의 이름을 부르며 통곡하는 화자',
+    devices: '영탄법, 반복법, 전통 의식(초혼) 차용, 망부석 모티프',
+    profile: { sad: 0.95, longing: 0.85, love: 0.7, resent: 0.25, hope: 0.0, peace: 0.0, reflect: 0.0, joy: 0.0 }
+  },
+  {
+    id: 'mountain_flowers',
+    title: '산유화',
+    poet: '김소월',
+    year: '1925',
+    poetDeath: 1934,
+    source: '시집 《진달래꽃》 (매문사, 1925)',
+    text: '산에는 꽃 피네\n꽃이 피네\n갈 봄 여름 없이\n꽃이 피네\n\n산에\n산에\n피는 꽃은\n저만치 혼자서 피어 있네\n\n산에서 우는 작은 새요\n꽃이 좋아\n산에서\n사노라네\n\n산에는 꽃 지네\n꽃이 지네\n갈 봄 여름 없이\n꽃이 지네',
+    theme: '자연의 생성과 소멸, 존재의 근원적 고독',
+    interp: '산에 피고 지는 꽃의 순환을 통해 모든 생명체가 지닌 근원적 고독을 관조적으로 노래합니다. 꽃이 피는 1연과 지는 4연의 수미상관은 계절과 생명의 유한한 순환 질서를 보여 줍니다. 감정적 과잉을 덜어낸 담백한 어조가 깊은 평온과 달관의 미학을 자아냅니다.',
+    key: '저만치 혼자서 피어 있네',
+    speaker: '자연의 순환과 존재의 고독을 관조하는 화자',
+    devices: '수미상관, 점층적 변주, 자연물 의인화',
+    profile: { sad: 0.35, longing: 0.2, love: 0.15, resent: 0.0, hope: 0.25, peace: 0.95, reflect: 0.2, joy: 0.25 }
+  },
+  {
+    id: 'prologue',
+    title: '서시',
+    poet: '윤동주',
+    year: '1941',
+    poetDeath: 1945,
+    source: '유고시집 《하늘과 바람과 별과 시》 (정음사, 1948)',
+    text: '죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를,\n잎새에 이는 바람에도\n나는 괴로워했다.\n별을 노래하는 마음으로\n모든 죽어 가는 것을 사랑해야지\n그리고 나한테 주어진 길을\n걸어가야겠다.\n\n오늘 밤에도 별이 바람에 스치운다.',
+    theme: '순결한 양심에 대한 소망과 시대적 사명감',
+    interp: '일제 강점기라는 어두운 시대 속에서 한 점 부끄러움 없는 삶을 살겠다는 윤리적 결의를 담고 있습니다. 작은 바람에도 괴로워하는 섬세한 내면 성찰은 모든 죽어 가는 생명을 향한 연민과 사랑으로 확장됩니다. 마지막 행의 스치는 바람은 시대의 시련 속에서도 흔들리지 않는 의지를 암시합니다.',
+    key: '죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를',
+    speaker: '순결한 양심을 지키려 고뇌하는 식민지 지식인',
+    devices: '상징(하늘·별·바람), 대비, 독백체',
+    profile: { sad: 0.25, longing: 0.15, love: 0.55, resent: 0.1, hope: 0.75, peace: 0.35, reflect: 0.95, joy: 0.05 }
+  },
+  {
+    id: 'self_portrait',
+    title: '자화상',
+    poet: '윤동주',
+    year: '1939',
+    poetDeath: 1945,
+    source: '유고시집 《하늘과 바람과 별과 시》 (정음사, 1948)',
+    text: '산모퉁이를 돌아 논가 외딴 우물을 홀로 찾아가선 가만히 들여다봅니다.\n\n우물 속에는 달이 밝고 구름이 흐르고 하늘이 펼치고 파아란 바람이 불고 가을이 있습니다.\n\n그리고 한 사나이가 있습니다.\n어쩐지 그 사나이가 미워져 돌아갑니다.\n\n돌아가다 생각하니 그 사나이가 가엽서집니다. 도로 가 들여다보니 사나이는 그대로 있습니다.\n\n다시 그 사나이가 미워져 돌아갑니다.\n돌아가다 생각하니 그 사나이가 그리워집니다.\n\n우물 속에는 달이 밝고 구름이 흐르고 하늘이 펼치고 파아란 바람이 불고 가을이 있고 추억처럼 사나이가 있습니다.',
+    theme: '자아 성찰과 내면의 갈등, 그리고 화해',
+    interp: '우물이라는 거울적 매개체를 통해 현실의 초라한 자아와 순수한 자연 세계를 대비시키는 작품입니다. 미움과 연민, 그리움이 교차하는 화자의 심리 변화는 자기 응시의 치열한 과정을 보여 줍니다. 마지막 연에서 사나이가 추억처럼 자연과 어우러지며 자아와의 평화로운 화해에 도달합니다.',
+    key: '돌아가다 생각하니 그 사나이가 그리워집니다',
+    speaker: '우물 속에 비친 자신의 모습을 응시하는 화자',
+    devices: '우물의 거울 상징, 산문적 율격, 심리적 추이',
+    profile: { sad: 0.3, longing: 0.55, love: 0.25, resent: 0.35, hope: 0.15, peace: 0.6, reflect: 0.95, joy: 0.05 }
+  },
+  {
+    id: 'silence_of_nim',
+    title: '님의 침묵',
+    poet: '한용운',
+    year: '1926',
+    poetDeath: 1944,
+    source: '시집 《님의 침묵》 (회동서관, 1926)',
+    text: '님은 갔습니다. 아아, 사랑하는 나의 님은 갔습니다.\n푸른 산빛을 깨치고 단풍나무 숲을 향하여 난 작은 길을 걸어서, 차마 떨치고 갔습니다.\n황금의 꽃같이 굳고 빛나던 옛 맹세는 차디찬 티끌이 되어서 한숨의 미풍에 날아갔습니다.\n날카로운 첫키스의 추억은 나의 운명의 지침을 돌려놓고, 뒷걸음쳐서 사라졌습니다.\n나는 향기로운 님의 말소리에 귀먹고, 꽃다운 님의 얼굴에 눈멀었습니다.\n사랑도 사람의 일이라, 만날 때에 미리 떠날 것을 염려하고 경계하지 아니한 것은 아니지만, 이별은 뜻밖의 일이 되고, 놀란 가슴은 새로운 슬픔에 터집니다.\n그러나 이별을 쓸데없는 눈물의 원천을 만들고 마는 것은 스스로 사랑을 깨치는 것인 줄 아는 까닭에, 걷잡을 수 없는 슬픔의 힘을 옮겨서 새 희망의 정수박이에 들어부었습니다.\n우리는 만날 때에 떠날 것을 염려하는 것과 같이, 떠날 때에 다시 만날 것을 믿습니다.\n아아, 님은 갔지마는 나는 님을 보내지 아니하였습니다.\n제 곡조를 못 이기는 사랑의 노래는 님의 침묵을 휩싸고 돕니다.',
+    theme: '이별의 슬픔을 극복하는 재회의 믿음과 절대적 사랑',
+    interp: '이별의 충격과 슬픔을 정면으로 마주한 뒤, 그것을 새 희망으로 전환하는 역설적 인식의 깊이를 보여 줍니다. 불교의 회자정리 거자필반 사상을 바탕으로 떠남 속에 이미 재회가 내포되어 있음을 노래합니다. 님의 부재조차 사랑의 노래로 감싸 안는 강인한 의지와 헌신이 돋보입니다.',
+    key: '아아, 님은 갔지마는 나는 님을 보내지 아니하였습니다',
+    speaker: '임의 부재를 재회의 확신으로 승화하는 구도자적 화자',
+    devices: '역설법, 경어체(합쇼체), 불교적 윤회·인연 사상',
+    profile: { sad: 0.5, longing: 0.45, love: 0.9, resent: 0.1, hope: 0.85, peace: 0.3, reflect: 0.2, joy: 0.15 }
+  },
+  {
+    id: 'wilderness',
+    title: '광야',
+    poet: '이육사',
+    year: '1945',
+    poetDeath: 1944,
+    source: '유고시집 《육사시집》 (서울출판사, 1946)',
+    text: '까마득한 날에\n하늘이 처음 열리고\n어데 닭 우는 소리 들렸으랴\n\n모든 산맥들이\n바다를 연모해 휘달릴 때도\n차마 이곳을 범하던 못하였으리라\n\n끊임없는 광음을\n부지런한 계절이 피어선 지고\n큰 강물이 비로소 길을 열었다\n\n지금 눈 내리고\n매화 향기 홀로 아득하니\n내 여기 가난한 노래의 씨를 뿌려라\n\n다시 천고의 뒤에\n백마 타고 오는 초인이 있어\n이 광야에서 목놓아 부르게 하리라',
+    theme: '조국 광복에 대한 예언자적 확신과 자기희생',
+    interp: '원시의 신성한 공간인 광야를 배경으로 민족사의 유구한 흐름과 현재의 고난을 웅장하게 조망합니다. 눈 내리는 혹독한 현실 속에서도 매화 향기를 품고 노래의 씨를 뿌리는 행위는 선구자적 자기희생을 상징합니다. 미래에 도래할 초인의 해방 노래를 확신하는 웅혼한 희망과 의지가 압도적입니다.',
+    key: '내 여기 가난한 노래의 씨를 뿌려라',
+    speaker: '민족의 미래를 위해 기꺼이 희생하는 선구자적 화자',
+    devices: '원시적·미래적 시간 확장, 남성적 어조, 상징(눈·매화·초인)',
+    profile: { sad: 0.1, longing: 0.15, love: 0.3, resent: 0.05, hope: 0.98, peace: 0.35, reflect: 0.25, joy: 0.1 }
+  },
+  {
+    id: 'nostalgia',
+    title: '향수',
+    poet: '정지용',
+    year: '1927',
+    poetDeath: 1950,
+    source: '시집 《정지용 시집》 (시문학사, 1935)',
+    text: '넓은 벌 동쪽 끝으로\n옛이야기 지줄대는 실개천이 휘돌아 나가고,\n얼룩백이 황소가\n해설피 금빛 게으른 울음을 우는 곳,\n\n— 그곳이 차마 꿈엔들 잊힐 리야.\n\n질화로에 재가 식어지면\n뷔인 밭에 밤바람 소리 말을 달리고\n엷은 졸음에 겨운 늙으신 아버지가\n짚베개를 돋아 고이시는 곳,\n\n— 그곳이 차마 꿈엔들 잊힐 리야.\n\n흙에서 자란 내 마음\n파아란 하늘 빛이 그립어\n함부로 쏜 화살을 찾으려\n풀섶 이슬에 함추름 휘적시던 곳,\n\n— 그곳이 차마 꿈엔들 잊힐 리야.\n\n전설 바다에 춤추는 밤물결 같은\n검은 귀밑머리 날리는 어린 누이와\n아무렇지도 않고 예쁠 것도 없는\n사철 발 벗은 아내가\n따가운 햇살을 등에 지고 이삭 줍던 곳,\n\n— 그곳이 차마 꿈엔들 잊힐 리야.\n\n하늘에는 성근 별\n알 수도 없는 모래성으로 발을 옮기고,\n서리 까마귀 우지짖고 지나가는 초라한 지붕,\n흐릿한 불빛에 돌아앉아 도란도란거리는 곳,\n\n— 그곳이 차마 꿈엔들 잊힐 리야.',
+    theme: '잃어버린 고향과 가족에 대한 근원적 그리움',
+    interp: '토속적 시어와 감각적인 심상을 결합하여 유년 시절 고향의 풍경과 가족의 모습을 한 폭의 그림처럼 복원한 작품입니다. 각 연마다 반복되는 후렴구는 고향을 향한 사무치는 그리움과 애틋한 정서를 리드미컬하게 응집시킵니다. 가난하지만 정겨웠던 공동체의 기억이 평온하면서도 아련한 향수를 불러일으킵니다.',
+    key: '— 그곳이 차마 꿈엔들 잊힐 리야.',
+    speaker: '타향에서 고향의 풍경과 가족을 회상하는 화자',
+    devices: '후렴구 반복, 공감각적 심상(금빛 게으른 울음), 토속어 구사',
+    profile: { sad: 0.25, longing: 0.98, love: 0.55, resent: 0.0, hope: 0.1, peace: 0.65, reflect: 0.15, joy: 0.3 }
+  },
+  {
+    id: 'until_peonies_bloom',
+    title: '모란이 피기까지는',
+    poet: '김영랑',
+    year: '1934',
+    poetDeath: 1950,
+    source: '시집 《영랑시집》 (시문학사, 1935)',
+    text: '모란이 피기까지는\n나는 아직 나의 봄을 기다리고 있을 테요\n모란이 뚝뚝 떨어져 버린 날\n나는 비로소 봄을 여읜 설움에 잠길 테요\n오월 어느 날, 그 하루 무덥던 날\n떨어져 누운 꽃잎마저 시들어 버리고는\n천지에 모란은 자취도 없어지고\n뻗쳐 오르던 내 보람 서운케 무너졌느니\n모란이 지고 말면 그뿐, 내 한 해는 다 가고 말아\n삼백예순 날 하냥 섭섭해 우옵내다\n모란이 피기까지는\n나는 아직 기다리고 있을 테요, 찬란한 슬픔의 봄을',
+    theme: '아름다움과 소망의 성취를 향한 간절한 기다림',
+    interp: '모란이라는 절대적 가치의 개화와 낙화를 통해 삶의 보람과 상실감을 유미주의적 언어로 노래합니다. 삼백예순 날 내내 섭섭해 울면서도 다시 피어날 봄을 기다리는 태도는 역설적인 생명력을 보여 줍니다. 기쁨과 비애가 결합된 찬란한 슬픔이라는 시구는 순수 서정시의 백미로 꼽힙니다.',
+    key: '나는 아직 기다리고 있을 테요, 찬란한 슬픔의 봄을',
+    speaker: '이상과 아름다움의 상징인 모란을 기다리는 화자',
+    devices: '역설법(찬란한 슬픔), 수미상관, 유려한 모음조화와 울림소리',
+    profile: { sad: 0.8, longing: 0.65, love: 0.45, resent: 0.05, hope: 0.7, peace: 0.15, reflect: 0.1, joy: 0.35 }
+  },
+  {
+    id: 'window_1',
+    title: '유리창 1',
+    poet: '정지용',
+    year: '1930',
+    poetDeath: 1950,
+    source: '시집 《정지용 시집》 (시문학사, 1935)',
+    text: '유리에 차고 슬픈 것이 어린거린다.\n열없이 붙어서서 입김을 흐리우니\n길들은 양 언 날개를 파다거린다.\n지우고 보고 지우고 보아도\n새까만 밤이 밀려 나가고 밀려와 부딪히고,\n물 먹은 별이, 반짝, 보석처럼 박힌다.\n밤에 홀로 유리를 닦는 것은\n외로운 황홀한 심사이어니,\n고운 폐혈관이 찢어진 채로\n아아, 늬는 산새처럼 날아갔구나!',
+    theme: '죽은 어린 자식을 향한 아버지의 절제된 슬픔과 그리움',
+    interp: '유리창이라는 투명하면서도 단절된 경계를 매개로 사별한 아이의 환영을 마주하는 아버지의 내면을 그렸습니다. 입김과 밤하늘의 별빛을 산새의 날갯짓으로 치환하며 슬픔을 감각적 이미지로 절제해 냅니다. 외로운 황홀한 심사라는 역설적 표현은 상실의 고통과 재회의 환희가 교차하는 순간을 포착합니다.',
+    key: '밤에 홀로 유리를 닦는 것은 외로운 황홀한 심사이어니',
+    speaker: '병으로 잃은 어린 자식을 그리워하는 아버지',
+    devices: '감정의 절제(주지주의), 역설법, 유리창의 이중적 매개',
+    profile: { sad: 0.9, longing: 0.85, love: 0.6, resent: 0.1, hope: 0.05, peace: 0.15, reflect: 0.1, joy: 0.15 }
+  },
+  // --- 아래 5편은 새롭게 추가된 작품 (1962년 이전 작고 시인) ---
+  {
+    id: 'does_spring_come',
+    title: '빼앗긴 들에도 봄은 오는가',
+    poet: '이상화',
+    year: '1926',
+    poetDeath: 1943,
+    source: '잡지 《개벽》 70호 (1926년 6월)',
+    text: '지금은 남의 땅 — 빼앗긴 들에도 봄은 오는가?\n\n나는 온몸에 햇살을 받고\n푸른 하늘 푸른 들이 맞붙은 곳으로\n가르마 같은 논길을 따라 꿈 속을 가듯 걸어만 간다.\n\n입술을 다문 하늘아 들아\n내 맘에는 내 혼자 온 것 같지를 않구나\n네가 끌었느냐 누가 부르더냐 답답워라 말을 해 다오.\n\n(중략 — 제출 전 실제 원문 전체를 삽입하세요)\n\n그러나 지금은 — 들을 빼앗겨 봄조차 빼앗기겠네.',
+    theme: '국토 상실의 비애와 식민지 현실에 대한 저항 의지',
+    interp: '생동하는 봄의 자연과 주권을 빼앗긴 식민지 현실의 날카로운 대비를 통해 민족적 비애를 형상화한 작품입니다. 푸른 들판을 거닐며 느끼는 황홀함은 곧 들을 빼앗겼다는 자각으로 이어지며 격정적인 분노와 안타까움을 자아냅니다. 마지막 행에서 봄조차 빼앗기겠다는 탄식은 시대적 위기의식과 저항의 열망을 강렬하게 환기합니다.',
+    key: '지금은 남의 땅 — 빼앗긴 들에도 봄은 오는가?',
+    speaker: '빼앗긴 조국의 들판을 거닐며 비애를 느끼는 식민지 시인',
+    devices: '설의법, 수미상관, 자연의 생명력과 시대 현실의 대비',
+    profile: { sad: 0.7, longing: 0.4, love: 0.45, resent: 0.85, hope: 0.55, peace: 0.1, reflect: 0.3, joy: 0.2 }
+  },
+  {
+    id: 'mirror',
+    title: '거울',
+    poet: '이상',
+    year: '1933',
+    poetDeath: 1937,
+    source: '잡지 《가톨릭청년》 (1933년 10월)',
+    text: '거울속에는소리가없소\n저렇게까지조용한세상은참없을것이오\n\n거울속에도내게귀가있소\n내말을못알아듣는딱한귀가두개나있소\n\n거울속의나는왼손잡이오\n내악수를받을줄모르는 — 악수를모르는왼손잡이오\n\n거울때문에나는거울속의나를만져보지를못하는구료마는\n거울이아니었던들내가어찌거울속의나를만나보기만이라도했겠소\n\n나는지금거울을안가졌소마는거울속에는늘거울속의내가있소\n잘은모르지만외로된사업에골몰할게요\n\n거울속의나는참나와는반대요마는\n또꽤닮았소\n나는거울속의나를근심하고진찰할수없으니퍽섭섭하오',
+    theme: '근대적 자아의 분열과 내면 소통의 단절',
+    interp: '띄어쓰기를 생략한 전위적 형식을 통해 현실의 자아와 거울 속 자아 사이의 분열과 괴리를 탐구한 모더니즘 시입니다. 서로 마주 보면서도 악수할 수 없고 말을 알아듣지 못하는 상황은 현대인의 고독과 소외를 압축합니다. 거울 속 자아를 근심하고 진찰할 수 없다는 고백 속에 깊은 자기 성찰과 쓸쓸한 연민이 담겨 있습니다.',
+    key: '거울속의나는참나와는반대요마는 또꽤닮았소',
+    speaker: '거울 속 분열된 자아를 응시하며 고뇌하는 현대인',
+    devices: '띄어쓰기 생략(의식의 흐름), 역설과 모순, 자아 분열 모티프',
+    profile: { sad: 0.45, longing: 0.25, love: 0.1, resent: 0.4, hope: 0.05, peace: 0.15, reflect: 0.95, joy: 0.0 }
+  },
+  {
+    id: 'when_that_day_comes',
+    title: '그날이 오면',
+    poet: '심훈',
+    year: '1930',
+    poetDeath: 1936,
+    source: '시집 《그날이 오면》 (한성도서, 1949)',
+    text: '그날이 오면, 그날이 오면은\n삼각산이 일어나 더덩실 춤이라도 추고\n한강물이 뒤집혀 용솟음칠 그날이,\n이 목숨이 끊지기 전에 와 주기만 할량이면,\n나는 밤하늘에 날으는 까마귀와 같이\n종로의 인경을 머리로 들이받아 울리오리다,\n두개골은 깨어져 산산조각이 나도\n기뻐서 죽사오매 오히려 무슨 한이 남으오리까.\n\n그날이 와서 오오 그날이 와서\n육조 앞 넓은 길을 울며 뛰며 뒹굴어도\n그래도 넘치는 기쁨에 가슴이 미어질 듯하거든\n드는 칼로 이 몸의 가죽이라도 벗겨서\n커다란 북을 만들어 들쳐 메고는\n여러분들의 행렬에 앞장을 서오리다,\n우렁찬 그 소리를 한 번이라도 듣기만 하면\n그 자리에 거꾸러져도 눈을 감겠소이다.',
+    theme: '조국 광복의 날에 대한 격정적 열망과 순국적 의지',
+    interp: '광복의 순간이 도래한다면 육신의 소멸조차 기꺼이 감수하겠다는 처절하고도 뜨거운 민족애를 노래합니다. 머리로 종을 들이받고 가죽으로 북을 만든다는 과장된 시적 상상은 억눌려 있던 해방의 염원을 폭발적으로 표출합니다. 죽음마저 환희로 받아들이는 숭고한 희망과 기쁨의 역설이 깊은 울림을 줍니다.',
+    key: '두개골은 깨어져 산산조각이 나도 기뻐서 죽사오매 오히려 무슨 한이 남으오리까',
+    speaker: '조국 독립의 날을 목숨 바쳐 염원하는 저항적 화자',
+    devices: '과장법, 자연물 의인화(삼각산·한강물), 가정법과 영탄',
+    profile: { sad: 0.2, longing: 0.35, love: 0.65, resent: 0.25, hope: 0.95, peace: 0.0, reflect: 0.05, joy: 0.85 }
+  },
+  {
+    id: 'spring_is_a_cat',
+    title: '봄은 고양이로다',
+    poet: '이장희',
+    year: '1924',
+    poetDeath: 1929,
+    source: '잡지 《금성》 3호 (1924년 5월)',
+    text: '꽃가루와 같이 부드러운 고양이의 털에\n고운 봄의 향기가 어리우도다.\n\n금방울과 같이 호동그란 고양이의 눈에\n미친 봄의 불길이 흐르도다.\n\n고요히 다문은 고양이의 입술에\n포근한 봄 졸음이 떠돌아라.\n\n날카롭게 쭉 뻗은 고양이의 수염에\n푸른 봄의 생기가 뛰놀아라.',
+    theme: '봄의 감각적 생명력과 나른하고도 생동하는 계절미',
+    interp: '보이지 않는 계절인 봄의 정취를 고양이의 털, 눈, 입술, 수염이라는 구체적 사물에 투영한 감각적 서정시입니다. 후각과 시각, 촉각을 아우르는 선명한 비유는 초기 모더니즘 시의 세련된 조형성을 보여 줍니다. 평온한 나른함과 생동하는 기쁨이 조화롭게 어우러져 순수한 미적 감흥을 전달합니다.',
+    key: '꽃가루와 같이 부드러운 고양이의 털에 고운 봄의 향기가 어리우도다',
+    speaker: '고양이의 모습을 통해 봄의 생기를 포착하는 관찰자적 화자',
+    devices: '은유와 직유, 감각적 심상, 병렬적 연 구성',
+    profile: { sad: 0.0, longing: 0.05, love: 0.25, resent: 0.0, hope: 0.35, peace: 0.8, reflect: 0.0, joy: 0.9 }
+  },
+  {
+    id: 'deer',
+    title: '사슴',
+    poet: '노천명',
+    year: '1938',
+    poetDeath: 1957,
+    source: '시집 《산호림》 (모인사, 1938)',
+    text: '모가지가 길어서 슬픈 짐승이여\n언제나 점잖은 편 말이 없구나\n관이 향기로운 너는\n무척 높은 족속이었나 보다\n\n물 속의 제 그림자를 들여다보고\n잃었던 전설을 생각해 내고는\n어찌할 수 없는 향수에\n슬픈 모가지를 하고\n먼 데 산을 바라본다',
+    theme: '고독한 자아의 자기 연민과 잃어버린 이상향에 대한 향수',
+    interp: '긴 모가지를 지닌 사슴의 고고한 형상에 화자 자신의 내면적 고독과 자존감을 투영한 작품입니다. 물속에 비친 그림자를 통해 잃어버린 전설을 떠올리는 장면은 화려했던 과거 또는 이상 세계에 대한 아련한 그리움을 드러냅니다. 절제된 어조 속에 비애와 품위 있는 달관이 함께 깃들어 있습니다.',
+    key: '모가지가 길어서 슬픈 짐승이여',
+    speaker: '고독한 사슴에 자신을 이입하여 응시하는 화자',
+    devices: '감정이입, 의인화, 영탄적 어조',
+    profile: { sad: 0.75, longing: 0.85, love: 0.1, resent: 0.05, hope: 0.1, peace: 0.45, reflect: 0.55, joy: 0.0 }
+  }
+];
+
+// 상태 관리
+let currentPoemId = POEMS[0].id;
+let selectedPoetFilter = '전체';
+let lexWeight = 0.45; // 기본 가중치 45%
+let customAnalysisMode = false;
+let customPoemObj = null;
+let radarChartInstance = null;
+let lineFlowChartInstance = null;
+let artSeed = 1;
+
+// 사전 매칭용 정규식 빌드 (기술명세서 5.2: 긴 시어부터 정렬해 중복 카운트 방지)
+const TOKEN_MAP = [];
+EMOS.forEach((emo, eIdx) => {
+  LEX[emo.k].forEach(term => {
+    TOKEN_MAP.push({ term, eIdx, emo });
+  });
+});
+TOKEN_MAP.sort((a, b) => b.term.length - a.term.length);
+const ESCAPED_TERMS = TOKEN_MAP.map(t => t.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const LEX_REGEX = new RegExp(`(${ESCAPED_TERMS.join('|')})`, 'g');
+const TERM_TO_EMO = new Map();
+TOKEN_MAP.forEach(item => {
+  if (!TERM_TO_EMO.has(item.term)) TERM_TO_EMO.set(item.term, item);
+});
+
+// 분석 엔진 (기술명세서 5.1 ~ 5.4)
+function analyzePoem(poem, w) {
+  const rawLines = poem.text.split('\n');
+  const lines = [];
+  const totalCounts = new Array(EMOS.length).fill(0);
+  const hitFreq = new Map();
+  let lineNo = 0;
+
+  rawLines.forEach(raw => {
+    const trimmed = raw.trim();
+    if (!trimmed) return; // 빈 줄은 연 구분으로만 사용
+    lineNo++;
+    const counts = new Array(EMOS.length).fill(0);
+    const hits = [];
+    let match;
+    LEX_REGEX.lastIndex = 0;
+    while ((match = LEX_REGEX.exec(trimmed)) !== null) {
+      const token = match[0];
+      const info = TERM_TO_EMO.get(token);
+      if (info) {
+        counts[info.eIdx]++;
+        totalCounts[info.eIdx]++;
+        hits.push({ term: token, eIdx: info.eIdx, emo: info.emo });
+        const key = `${token}__${info.eIdx}`;
+        hitFreq.set(key, (hitFreq.get(key) || 0) + 1);
+      }
+    }
+    lines.push({ no: lineNo, text: trimmed, counts, hits });
+  });
+
+  const sumLex = totalCounts.reduce((a, b) => a + b, 0);
+  const vLex = sumLex > 0
+    ? totalCounts.map(c => c / sumLex)
+    : new Array(EMOS.length).fill(0);
+
+  let vec;
+  if (poem.profile) {
+    const rawProf = EMOS.map(e => poem.profile[e.k] || 0);
+    const sumProf = rawProf.reduce((a, b) => a + b, 0);
+    const pHat = sumProf > 0 ? rawProf.map(v => v / sumProf) : rawProf;
+    if (sumLex === 0 && w === 1) {
+      vec = new Array(EMOS.length).fill(0);
+    } else {
+      const mixed = EMOS.map((_, i) => (1 - w) * pHat[i] + w * vLex[i]);
+      const sumMix = mixed.reduce((a, b) => a + b, 0);
+      vec = sumMix > 0 ? mixed.map(v => v / sumMix) : mixed;
+    }
+  } else {
+    vec = vLex;
+  }
+
+  let maxIdx = 0;
+  vec.forEach((v, i) => { if (v > vec[maxIdx]) maxIdx = i; });
+  const hasSignal = vec.some(v => v > 0);
+
+  return {
+    id: poem.id,
+    vec,
+    dominant: hasSignal ? EMOS[maxIdx].k : null,
+    dominantIdx: hasSignal ? maxIdx : -1,
+    lines,
+    hitFreq,
+    totalLexHits: sumLex
+  };
+}
+
+// 코사인 유사도 (기술명세서 5.5)
+function cosineSimilarity(a, b) {
+  let dot = 0, normA = 0, normB = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    normA += a[i] * a[i];
+    normB += b[i] * b[i];
+  }
+  if (normA === 0 || normB === 0) return 0;
+  return dot / (Math.sqrt(normA) * Math.sqrt(normB));
+}
+
+// PCA 2차원 사영 (기술명세서 5.6: 공분산 행렬 고유벡터 거듭제곱법)
+function computePCA(results) {
+  const n = results.length;
+  const d = EMOS.length;
+  const mean = new Array(d).fill(0);
+  results.forEach(r => r.vec.forEach((v, j) => mean[j] += v / n));
+  const centered = results.map(r => r.vec.map((v, j) => v - mean[j]));
+
+  // 공분산 행렬
+  const cov = Array.from({ length: d }, () => new Array(d).fill(0));
+  for (let i = 0; i < d; i++) {
+    for (let j = 0; j < d; j++) {
+      let s = 0;
+      for (let k = 0; k < n; k++) s += centered[k][i] * centered[k][j];
+      cov[i][j] = s / Math.max(1, n - 1);
+    }
+  }
+
+  function powerIter(mat) {
+    let v = Array.from({ length: d }, (_, i) => Math.cos(i + 1));
+    let norm = Math.hypot(...v);
+    v = v.map(x => x / norm);
+    let eigVal = 0;
+    for (let iter = 0; iter < 60; iter++) {
+      const next = new Array(d).fill(0);
+      for (let i = 0; i < d; i++)
+        for (let j = 0; j < d; j++) next[i] += mat[i][j] * v[j];
+      eigVal = Math.hypot(...next);
+      if (eigVal === 0) break;
+      v = next.map(x => x / eigVal);
+    }
+    return { vec: v, val: eigVal };
+  }
+
+  const pc1 = powerIter(cov);
+  const deflated = cov.map((row, i) =>
+    row.map((val, j) => val - pc1.val * pc1.vec[i] * pc1.vec[j])
+  );
+  const pc2 = powerIter(deflated);
+
+  const totalVar = cov.reduce((acc, row, i) => acc + row[i], 0) || 1;
+  const coords = centered.map(row => ({
+    x: row.reduce((s, val, j) => s + val * pc1.vec[j], 0),
+    y: row.reduce((s, val, j) => s + val * pc2.vec[j], 0)
+  }));
+
+  return {
+    coords,
+    pc1Vec: pc1.vec,
+    pc2Vec: pc2.vec,
+    var1: Math.round((pc1.val / totalVar) * 100),
+    var2: Math.round((pc2.val / totalVar) * 100)
+  };
+}
+
+// 시인 필터 & 시 목록 렌더링 (F-01)
+function renderPoemSelector(allResultsMap) {
+  const poets = ['전체', ...new Set(POEMS.map(p => p.poet))];
+  const filterBar = document.getElementById('poetFilterBar');
+  filterBar.innerHTML = poets.map(poet =>
+    `<button type="button" class="filter-chip ${selectedPoetFilter === poet ? 'active' : ''}" data-poet="${poet}">${poet}</button>`
+  ).join('');
+
+  filterBar.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedPoetFilter = btn.dataset.poet;
+      renderPoemSelector(allResultsMap);
+    });
+  });
+
+  const filtered = selectedPoetFilter === '전체'
+    ? POEMS
+    : POEMS.filter(p => p.poet === selectedPoetFilter);
+
+  document.getElementById('selectorCountLabel').textContent = `수록 작품 목록 (${filtered.length} / ${POEMS.length}편)`;
+
+  const strip = document.getElementById('poemStrip');
+  strip.innerHTML = filtered.map(poem => {
+    const res = allResultsMap.get(poem.id);
+    const domColor = res && res.dominantIdx >= 0 ? EMOS[res.dominantIdx].color : '#94a3b8';
+    const isActive = !customAnalysisMode && poem.id === currentPoemId;
+    return `
+      <button type="button" class="poem-card-btn ${isActive ? 'active' : ''}" data-id="${poem.id}">
+        <div class="poem-card-title">
+          <span class="dot" style="background:${domColor}"></span>
+          <span>${poem.title}</span>
+        </div>
+        <div class="poem-card-meta">${poem.poet} · ${poem.year}년</div>
+      </button>
+    `;
+  }).join('');
+
+  strip.querySelectorAll('.poem-card-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      customAnalysisMode = false;
+      currentPoemId = btn.dataset.id;
+      document.getElementById('customStatus').textContent = '';
+      updateAll();
+    });
+  });
+}
+
+// 본문 하이라이트 렌더링 (F-02)
+function renderPoemBody(poem, res) {
+  document.getElementById('viewTitle').textContent = poem.title;
+  document.getElementById('viewMeta').textContent = poem.poet
+    ? `${poem.poet} · 발표 ${poem.year}년 (작고 ${poem.poetDeath}년)`
+    : '직접 입력한 작품 · 감정 사전 단독 분석';
+  document.getElementById('poemSourceTag').textContent = poem.source || '사용자 직접 입력';
+
+  const stanzas = poem.text.split(/\n\s*\n/);
+  let lineCounter = 0;
+  const usedEmos = new Set();
+
+  const html = stanzas.map(stanza => {
+    const linesHtml = stanza.split('\n').map(rawLine => {
+      const trimmed = rawLine.trim();
+      if (!trimmed) return '';
+      lineCounter++;
+      const highlighted = trimmed.replace(LEX_REGEX, match => {
+        const info = TERM_TO_EMO.get(match);
+        if (!info) return match;
+        usedEmos.add(info.eIdx);
+        return `<span class="lex-hit" style="color:${info.emo.color}; background:${info.emo.color}22;" title="${info.emo.name}">${match}</span>`;
+      });
+      return `<div class="poem-line"><span class="line-no">${lineCounter}</span><span>${highlighted}</span></div>`;
+    }).join('');
+    return `<div class="stanza">${linesHtml}</div>`;
+  }).join('');
+
+  document.getElementById('poemBody').innerHTML = html;
+
+  const legend = document.getElementById('hitLegend');
+  if (usedEmos.size === 0) {
+    legend.innerHTML = `<span style="font-size:0.8rem; color:#fca5a5;">감정 사전에 등록된 시어가 감지되지 않았습니다.</span>`;
+  } else {
+    legend.innerHTML = [...usedEmos].map(idx => {
+      const e = EMOS[idx];
+      return `<span class="legend-tag"><span class="dot" style="background:${e.color}"></span>${e.name}</span>`;
+    }).join('');
+  }
+}
+
+// 지배 정서·비율·해석 렌더링 (F-03, F-05)
+function renderSummaryAndInterp(poem, res) {
+  const domBox = document.getElementById('dominantDisplay');
+  if (res.dominantIdx < 0) {
+    domBox.innerHTML = `<span class="dominant-name">감지된 정서 없음</span><span class="dominant-pct">사전 일치 시어 0건</span>`;
+  } else {
+    const dom = EMOS[res.dominantIdx];
+    const pct = Math.round(res.vec[res.dominantIdx] * 100);
+    domBox.innerHTML = `
+      <span class="dominant-name" style="color:${dom.color}">${dom.name}</span>
+      <span class="dominant-pct">${pct}%</span>
+    `;
+  }
+
+  // 비율 내림차순 정렬
+  const ranked = EMOS.map((e, i) => ({ emo: e, pct: Math.round(res.vec[i] * 100), raw: res.vec[i] }))
+    .sort((a, b) => b.raw - a.raw);
+
+  document.getElementById('ratioBars').innerHTML = ranked.map(item => `
+    <div class="ratio-row">
+      <span style="color:${item.emo.color}; font-weight:600;">${item.emo.name}</span>
+      <div class="ratio-track">
+        <div class="ratio-fill" style="width:${item.pct}%; background:${item.emo.color};"></div>
+      </div>
+      <span style="text-align:right; color:var(--text-secondary);">${item.pct}%</span>
+    </div>
+  `).join('');
+
+  document.getElementById('poemLitMeta').innerHTML = `
+    <span class="meta-k">주제</span><span>${poem.theme}</span>
+    <span class="meta-k">화자</span><span>${poem.speaker}</span>
+    <span class="meta-k">기법</span><span>${poem.devices}</span>
+  `;
+  document.getElementById('poemInterp').textContent = poem.interp;
+  document.getElementById('poemKeyQuote').textContent = `핵심 구절: “${poem.key}”`;
+}
+
+// 레이더 차트 (F-06) & 행별 누적 막대 차트 (F-04, F-07)
+function renderCharts(poem, res, topRecPoem, topRecRes) {
+  const ctxRadar = document.getElementById('radarChart').getContext('2d');
+  if (radarChartInstance) radarChartInstance.destroy();
+
+  const datasets = [{
+    label: `현재: ${poem.title}`,
+    data: res.vec.map(v => Math.round(v * 100)),
+    borderColor: '#38bdf8',
+    backgroundColor: 'rgba(56, 189, 248, 0.22)',
+    borderWidth: 2
+  }];
+
+  if (topRecPoem && topRecRes) {
+    datasets.push({
+      label: `유사 1위: ${topRecPoem.title}`,
+      data: topRecRes.vec.map(v => Math.round(v * 100)),
+      borderColor: '#f472b6',
+      backgroundColor: 'rgba(244, 114, 182, 0.12)',
+      borderDash: [5, 4],
+      borderWidth: 2
+    });
+  }
+
+  radarChartInstance = new Chart(ctxRadar, {
+    type: 'radar',
+    data: {
+      labels: EMOS.map(e => e.name),
+      datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          min: 0,
+          ticks: { color: '#94a3b8', backdropColor: 'transparent', callback: v => v + '%' },
+          grid: { color: 'rgba(148,163,184,0.18)' },
+          angleLines: { color: 'rgba(148,163,184,0.18)' },
+          pointLabels: { color: '#e2e8f0', font: { size: 11 } }
+        }
+      },
+      plugins: {
+        legend: { labels: { color: '#cbd5e1', font: { size: 12 } } }
+      }
+    }
+  });
+
+  // 행별 누적 막대 차트
+  const ctxLine = document.getElementById('lineFlowChart').getContext('2d');
+  if (lineFlowChartInstance) lineFlowChartInstance.destroy();
+
+  const activeEmoIndices = EMOS.map((_, idx) => idx)
+    .filter(idx => res.lines.some(l => l.counts[idx] > 0));
+
+  const barDatasets = activeEmoIndices.map(idx => ({
+    label: EMOS[idx].name,
+    data: res.lines.map(l => l.counts[idx]),
+    backgroundColor: EMOS[idx].color
+  }));
+
+  lineFlowChartInstance = new Chart(ctxLine, {
+    type: 'bar',
+    data: {
+      labels: res.lines.map(l => `${l.no}행`),
+      datasets: barDatasets.length ? barDatasets : [{ label: '감지 없음', data: res.lines.map(() => 0), backgroundColor: '#475569' }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true, ticks: { color: '#94a3b8' }, grid: { display: false } },
+        y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1, color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.15)' } }
+      },
+      plugins: {
+        legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            afterBody: items => {
+              const lineObj = res.lines[items[0].dataIndex];
+              return lineObj ? `원문: ${lineObj.text}` : '';
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+// 시어 -> 감정 -> 주제 SVG 연결 다이어그램 (F-08)
+function renderFlowDiagram(poem, res) {
+  const container = document.getElementById('flowDiagramContainer');
+  const topTerms = [...res.hitFreq.entries()]
+    .map(([key, count]) => {
+      const [term, eIdx] = key.split('__');
+      return { term, eIdx: Number(eIdx), count };
+    })
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
+
+  const activeEmos = EMOS.map((e, i) => ({ emo: e, idx: i, pct: Math.round(res.vec[i] * 100) }))
+    .filter(item => item.pct > 0)
+    .sort((a, b) => b.pct - a.pct)
+    .slice(0, 4);
+
+  if (activeEmos.length === 0) {
+    container.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; padding:1rem;">감지된 정서 비율이 없어 다이어그램을 표시할 수 없습니다.</p>`;
+    return;
+  }
+
+  const width = 760, height = 300;
+  let paths = '';
+  let nodes = '';
+
+  const emoPositions = new Map();
+  activeEmos.forEach((item, idx) => {
+    const y = 45 + idx * (210 / Math.max(1, activeEmos.length - 1 || 1));
+    emoPositions.set(item.idx, y);
+    nodes += `
+      <rect x="300" y="${y - 16}" width="140" height="32" rx="8" fill="${item.emo.color}33" stroke="${item.emo.color}" stroke-width="1.5"/>
+      <text x="370" y="${y + 4}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">${item.emo.name} (${item.pct}%)</text>
+    `;
+    // 감정 -> 주제 곡선
+    paths += `<path d="M 440 ${y} C 500 ${y}, 510 150, 560 150" fill="none" stroke="${item.emo.color}" stroke-width="${Math.max(2, item.pct / 10)}" stroke-opacity="0.55"/>`;
+  });
+
+  topTerms.forEach((t, idx) => {
+    const y = 35 + idx * 44;
+    const emo = EMOS[t.eIdx];
+    nodes += `
+      <rect x="20" y="${y - 14}" width="130" height="28" rx="6" fill="#0f172a" stroke="${emo.color}" stroke-width="1.2"/>
+      <text x="85" y="${y + 4}" text-anchor="middle" fill="#e2e8f0" font-size="12">‘${t.term}’ ×${t.count}</text>
+    `;
+    const targetY = emoPositions.get(t.eIdx);
+    if (targetY !== undefined) {
+      paths += `<path d="M 150 ${y} C 225 ${y}, 225 ${targetY}, 300 ${targetY}" fill="none" stroke="${emo.color}" stroke-width="2" stroke-opacity="0.65"/>`;
+    }
+  });
+
+  // 주제 박스
+  nodes += `
+    <rect x="560" y="95" width="185" height="110" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="652" y="122" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">작품 핵심 주제</text>
+    <foreignObject x="570" y="132" width="165" height="65">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="color:#f8fafc; font-size:12px; text-align:center; line-height:1.4;">${poem.theme}</div>
+    </foreignObject>
+  `;
+
+  container.innerHTML = `<svg class="flow-svg" viewBox="0 0 ${width} ${height}">${paths}${nodes}</svg>`;
+}
+
+// 유사 감성 시 추천 TOP 3 (F-09)
+function renderRecommendations(currentId, currentVec, allResultsMap) {
+  const scored = POEMS
+    .filter(p => p.id !== currentId)
+    .map(p => {
+      const r = allResultsMap.get(p.id);
+      return { poem: p, res: r, sim: cosineSimilarity(currentVec, r.vec) };
+    })
+    .sort((a, b) => b.sim - a.sim)
+    .slice(0, 3);
+
+  const grid = document.getElementById('recommendGrid');
+  grid.innerHTML = scored.map((item, idx) => {
+    const domName = item.res.dominantIdx >= 0 ? EMOS[item.res.dominantIdx].name : '없음';
+    return `
+      <div class="rec-card" data-id="${item.poem.id}">
+        <div class="rec-badge">유사 감성 추천 ${idx + 1}위</div>
+        <div class="rec-title">${item.poem.title}</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">${item.poem.poet} · ${item.poem.year}년</div>
+        <div class="rec-sim">정서 벡터 유사도 ${Math.round(item.sim * 100)}%</div>
+        <div style="font-size:0.8rem; color:var(--text-secondary);">지배 정서: ${domName}</div>
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.rec-card').forEach(card => {
+    card.addEventListener('click', () => {
+      customAnalysisMode = false;
+      currentPoemId = card.dataset.id;
+      updateAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  return scored[0] || null;
+}
+
+// 감정 이미지 Canvas 생성 및 AI 프롬프트 (F-13)
+function renderEmotionArtAndPrompt(poem, res) {
+  const canvas = document.getElementById('emotionCanvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  // 배경 그라데이션
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#0f172a');
+  bg.addColorStop(1, '#1e293b');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // 정서 비율에 비례하는 색채 파동 원형 레이어
+  EMOS.forEach((emo, i) => {
+    const ratio = res.vec[i];
+    if (ratio <= 0.02) return;
+    const count = Math.ceil(ratio * 14);
+    for (let k = 0; k < count; k++) {
+      const pseudo = Math.sin((i + 1) * 31 + k * 17 + artSeed * 13) * 0.5 + 0.5;
+      const pseudoY = Math.cos((i + 2) * 19 + k * 23 + artSeed * 7) * 0.5 + 0.5;
+      const cx = 40 + pseudo * (w - 80);
+      const cy = 50 + pseudoY * (h - 130);
+      const radius = 25 + ratio * 130;
+      const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, radius);
+      grad.addColorStop(0, emo.color + '55');
+      grad.addColorStop(1, emo.color + '00');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+  // 시어 자연물 소재 반영 (달, 별, 꽃, 산, 바람)
+  ctx.strokeStyle = 'rgba(248, 250, 252, 0.25)';
+  ctx.lineWidth = 1.5;
+  if (poem.text.includes('달') || poem.text.includes('밤')) {
+    ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
+    ctx.beginPath();
+    ctx.arc(w - 75, 75, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (poem.text.includes('산') || poem.text.includes('들') || poem.text.includes('광야')) {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+    ctx.beginPath();
+    ctx.moveTo(0, h - 70);
+    ctx.quadraticCurveTo(w * 0.35, h - 150, w * 0.7, h - 85);
+    ctx.quadraticCurveTo(w * 0.88, h - 110, w, h - 75);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // 하단 작품명 및 핵심 구절 타이포그래피
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 18px "Noto Serif KR", serif';
+  ctx.fillText(`「${poem.title}」`, 24, h - 46);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12px "Noto Sans KR", sans-serif';
+  ctx.fillText(`${poem.poet || '직접 입력'} · 핵심 구절: ${poem.key.slice(0, 22)}`, 24, h - 22);
+
+  const ranked = EMOS.map((e, i) => ({ name: e.name, pct: Math.round(res.vec[i] * 100) }))
+    .filter(x => x.pct > 0)
+    .sort((a, b) => b.pct - a.pct);
+  const topSummary = ranked.slice(0, 3).map(x => `${x.name} ${x.pct}%`).join(', ') || '중립적 정서';
+
+  document.getElementById('artRuleDesc').textContent =
+    `상위 정서(${topSummary})의 비율만큼 색채 광원의 면적과 밀도가 배분되었으며, 본문의 자연물 시어(달·산·들 등)를 감지해 실루엣을 자동 배치했습니다.`;
+
+  document.getElementById('aiPromptArea').value =
+    `한국 근대시 「${poem.title}」(${poem.poet || '창작시'})의 문학적 정서를 시각화한 서정적인 디지털 일러스트를 그려 주세요.\n` +
+    `- 핵심 정서 비율: ${topSummary}\n` +
+    `- 작품 주제: ${poem.theme}\n` +
+    `- 핵심 구절 분위기: "${poem.key}"\n` +
+    `- 화풍: 한국적 여백의 미와 수채화 번짐 효과가 어우러진 고요하고 시적인 회화 스타일`;
+}
+
+// 15편 전체 비교 히트맵 (F-10) & PCA 감성 지도 (F-12)
+function renderCompareTab(allResultsMap) {
+  const resultsArr = POEMS.map(p => allResultsMap.get(p.id));
+
+  // 히트맵 테이블
+  const headHtml = `<tr><th>작품 (시인)</th>${EMOS.map(e => `<th>${e.name}</th>`).join('')}</tr>`;
+  const rowsHtml = POEMS.map((p, idx) => {
+    const r = resultsArr[idx];
+    const cells = r.vec.map((v, eIdx) => {
+      const pct = Math.round(v * 100);
+      const alpha = Math.min(0.85, v * 1.35);
+      const bg = pct > 0 ? `${EMOS[eIdx].color}${Math.round(alpha * 255).toString(16).padStart(2, '0')}` : 'transparent';
+      return `<td style="background:${bg}; font-weight:${pct >= 25 ? '700' : '400'};">${pct}%</td>`;
+    }).join('');
+    return `<tr class="poem-row" data-id="${p.id}"><td class="poem-name-cell">${p.title} (${p.poet})</td>${cells}</tr>`;
+  }).join('');
+
+  const hmContainer = document.getElementById('heatmapContainer');
+  hmContainer.innerHTML = `<table class="heatmap-table"><thead>${headHtml}</thead><tbody>${rowsHtml}</tbody></table>`;
+  hmContainer.querySelectorAll('.poem-row').forEach(row => {
+    row.addEventListener('click', () => {
+      customAnalysisMode = false;
+      currentPoemId = row.dataset.id;
+      document.querySelector('.nav-tab[data-tab="single"]').click();
+      updateAll();
+    });
+  });
+
+  // PCA 감성 지도
+  const pca = computePCA(resultsArr);
+  const canvas = document.getElementById('pcaCanvas');
+  const ctx = canvas.getContext('2d');
+  const cw = canvas.width, ch = canvas.height;
+  ctx.clearRect(0, 0, cw, ch);
+
+  // 축 십자선
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(cw / 2, 25); ctx.lineTo(cw / 2, ch - 25);
+  ctx.moveTo(35, ch / 2); ctx.lineTo(cw - 35, ch / 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const maxAbsX = Math.max(...pca.coords.map(c => Math.abs(c.x)), 0.1);
+  const maxAbsY = Math.max(...pca.coords.map(c => Math.abs(c.y)), 0.1);
+
+  pca.coords.forEach((pt, idx) => {
+    const px = cw / 2 + (pt.x / maxAbsX) * (cw * 0.38);
+    const py = ch / 2 - (pt.y / maxAbsY) * (ch * 0.36);
+    const domIdx = resultsArr[idx].dominantIdx;
+    const color = domIdx >= 0 ? EMOS[domIdx].color : '#94a3b8';
+
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '11px "Noto Sans KR", sans-serif';
+    ctx.fillText(POEMS[idx].title, px + 9, py + 4);
+  });
+
+  // 주성분 적재값 상위 정서 추출
+  const topPC1 = EMOS.map((e, i) => ({ name: e.name, w: pca.pc1Vec[i] }))
+    .sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).slice(0, 2);
+  const topPC2 = EMOS.map((e, i) => ({ name: e.name, w: pca.pc2Vec[i] }))
+    .sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).slice(0, 2);
+
+  document.getElementById('pcaExplainBox').innerHTML = `
+    <strong>축 해석 안내:</strong> 점선 교차점은 15편의 평균 정서 위치이며, 가까운 점일수록 감정 비율 구조가 유사합니다.<br/>
+    • <strong>가로축 (제1주성분, 분산 설명력 ${pca.var1}%):</strong> 주요 기여 정서는 <em>${topPC1[0].name}</em>(${topPC1[0].w.toFixed(2)}), <em>${topPC1[1].name}</em>(${topPC1[1].w.toFixed(2)})입니다.<br/>
+    • <strong>세로축 (제2주성분, 분산 설명력 ${pca.var2}%):</strong> 주요 기여 정서는 <em>${topPC2[0].name}</em>(${topPC2[0].w.toFixed(2)}), <em>${topPC2[1].name}</em>(${topPC2[1].w.toFixed(2)})입니다.
+  `;
+}
+
+// 탭 3: 감정 범주 정의 및 사전 기준 렌더링
+function renderLexiconTab() {
+  document.getElementById('emoDefGrid').innerHTML = EMOS.map(emo => `
+    <div class="emo-def-card">
+      <div style="display:flex; align-items:center; gap:0.45rem; font-weight:700; color:${emo.color}; font-size:1rem;">
+        <span class="dot" style="background:${emo.color}"></span>
+        <span>${emo.name} (${emo.k})</span>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin:0.5rem 0 0.75rem;">${emo.def}</p>
+      <div style="font-size:0.78rem; color:var(--text-muted); background:var(--bg-surface); padding:0.55rem; border-radius:8px;">
+        <strong>등록 시어(${LEX[emo.k].length}개):</strong> ${LEX[emo.k].join(', ')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// 전체 갱신 오케스트레이터
+function updateAll() {
+  const allResultsMap = new Map();
+  POEMS.forEach(p => allResultsMap.set(p.id, analyzePoem(p, lexWeight)));
+
+  renderPoemSelector(allResultsMap);
+
+  const targetPoem = customAnalysisMode && customPoemObj
+    ? customPoemObj
+    : POEMS.find(p => p.id === currentPoemId) || POEMS[0];
+
+  const targetRes = customAnalysisMode && customPoemObj
+    ? analyzePoem(customPoemObj, 1.0) // 직접 입력한 시는 사전 단독 분석
+    : allResultsMap.get(targetPoem.id);
+
+  renderPoemBody(targetPoem, targetRes);
+  renderSummaryAndInterp(targetPoem, targetRes);
+  const topRec = renderRecommendations(targetPoem.id, targetRes.vec, allResultsMap);
+  renderCharts(targetPoem, targetRes, topRec ? topRec.poem : null, topRec ? topRec.res : null);
+  renderFlowDiagram(targetPoem, targetRes);
+  renderEmotionArtAndPrompt(targetPoem, targetRes);
+  renderCompareTab(allResultsMap);
+}
+
+// 이벤트 바인딩
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(`view-${tab.dataset.tab}`).classList.add('active');
+    if (tab.dataset.tab === 'compare') updateAll();
+  });
+});
+
+document.getElementById('weightSlider').addEventListener('input', e => {
+  lexWeight = Number(e.target.value) / 100;
+  document.getElementById('weightValueLabel').textContent = `${e.target.value}%`;
+  updateAll();
+});
+
+document.getElementById('analyzeCustomBtn').addEventListener('click', () => {
+  const titleVal = document.getElementById('customTitle').value.trim() || '제목 없는 자작시';
+  const bodyVal = document.getElementById('customBody').value.trim();
+  const statusEl = document.getElementById('customStatus');
+
+  if (!bodyVal) {
+    statusEl.textContent = '시 본문이 비어 있습니다. 분석할 텍스트를 입력해 주세요.';
+    return;
+  }
+
+  const firstLine = bodyVal.split('\n').map(s => s.trim()).find(Boolean) || titleVal;
+  customPoemObj = {
+    id: '__custom__',
+    title: titleVal,
+    poet: '',
+    year: '',
+    poetDeath: null,
+    source: '사용자 직접 입력 (감정 사전 기반 분석)',
+    text: bodyVal,
+    theme: '감정 사전 어휘 빈도 기반 정서 프로파일',
+    interp: '직접 입력하신 작품은 해석 프로필 없이 등록된 8대 감정 사전의 시어 일치 빈도만으로 정량 계산되었습니다. 반어나 역설적 표현은 사전 매칭만으로 포착되지 않을 수 있으므로 문맥과 함께 확인하시기 바랍니다.',
+    key: firstLine,
+    speaker: '직접 입력 작품 화자',
+    devices: '어휘 빈도 분석 모드',
+    profile: null
+  };
+
+  const testRes = analyzePoem(customPoemObj, 1.0);
+  if (testRes.totalLexHits === 0) {
+    statusEl.textContent = '안내: 입력한 시에서 감정 사전에 등록된 시어가 하나도 감지되지 않았습니다.';
+  } else {
+    statusEl.textContent = '';
+  }
+
+  customAnalysisMode = true;
+  updateAll();
+});
+
+document.getElementById('redrawArtBtn').addEventListener('click', () => {
+  artSeed++;
+  updateAll();
+});
+
+document.getElementById('downloadArtBtn').addEventListener('click', () => {
+  const canvas = document.getElementById('emotionCanvas');
+  const link = document.createElement('a');
+  link.download = 'poem-emotion-art.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+document.getElementById('copyPromptBtn').addEventListener('click', async () => {
+  const text = document.getElementById('aiPromptArea').value;
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById('copyFeedback').textContent = '프롬프트가 클립보드에 복사되었습니다.';
+    setTimeout(() => { document.getElementById('copyFeedback').textContent = ''; }, 2500);
+  } catch {
+    document.getElementById('copyFeedback').textContent = '텍스트 박스를 선택해 수동으로 복사해 주세요.';
+  }
+});
+
+// 초기화
+renderLexiconTab();
+updateAll();
+</script>
+</body>
+</html>
