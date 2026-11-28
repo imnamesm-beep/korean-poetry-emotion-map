@@ -1,8 +1,8 @@
 # 시어(詩語)의 결 — 한국 근대시 15선 정서 아카이브
 
 ## 1. 웹앱 주소 및 사용법
-* **GitHub Pages 웹앱 주소:** `https://<imnamesm-beep>.github.io/korean-poetry-emotion-map/`
-* **GitHub 저장소 주소:** `https://github.com/<imnamesm-beep>/korean-poetry-emotion-map`
+* **GitHub Pages 웹앱 주소:** `https://imnamesm-beep.github.io/korean-poetry-emotion-map/`
+* **GitHub 저장소 주소:** `https://github.com/imnamesm-beep/korean-poetry-emotion-map`
 * **주요 사용법:**
   1. **작품 선택:** 상단 시 목록 스트립에서 시인별 필터 칩을 누르거나 원하는 시 카드를 선택하면 원문 하이라이트, 정서 비율, 문학적 해석, 레이더·행별 추이 차트, 시어-정서-주제 연결 구조도, 유사 감성 시 추천이 즉시 갱신됩니다.
   2. **분석 가중치 조절:** 우측 제어 패널의 슬라이더를 움직여 문학적 해석 프로필(`1-w`)과 감정 사전 어휘 점수(`w`)의 반영 비율을 0%~100% 사이에서 실시간으로 조절할 수 있습니다.
